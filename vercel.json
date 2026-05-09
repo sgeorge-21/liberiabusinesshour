@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/liberian_business_hour.html" }
+  ]
+}
