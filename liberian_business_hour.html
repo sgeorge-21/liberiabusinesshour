@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Liberian Business Hour</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Serif+4:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3a1f;
+    --green-mid: #2d5a35;
+    --green-light: #3d7a47;
+    --gold: #c9920a;
+    --gold-light: #e0a82c;
+    --cream: #f5f0e8;
+    --cream-light: #faf8f4;
+    --text-dark: #1a1a1a;
+    --text-mid: #444;
+    --text-light: #777;
+    --border: #e0ddd6;
+    --white: #ffffff;
+    --tag-finance: #1a3a1f;
+    --tag-agriculture: #2d5a35;
+    --tag-trade: #1a3a1f;
+    --tag-economy: #3d7a47;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream-light); color:var(--text-dark); }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:1000;
+    padding:0 2rem;
+  }
+  .nav-inner {
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .logo-block { display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .logo-bar { width:4px; height:40px; background:var(--green-dark); }
+  .logo-text { line-height:1.1; }
+  .logo-text .small { font-size:10px; font-weight:500; color:var(--text-light); letter-spacing:1.5px; text-transform:uppercase; }
+  .logo-text .big { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--green-dark); }
+  .logo-text .sub { font-size:10px; color:var(--text-light); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links li a {
+    text-decoration:none; font-size:13.5px; font-weight:500; color:var(--text-mid);
+    transition:color .2s; letter-spacing:.2px;
+  }
+  .nav-links li a:hover, .nav-links li a.active { color:var(--green-dark); }
+  .nav-links li a.admin-link { color:var(--gold); font-weight:600; }
+
+  /* ========== PAGES ========== */
+  .page { display:none; }
+  .page.active { display:block; }
+
+  /* ========== HERO ========== */
+  .hero {
+    position:relative; overflow:hidden; cursor:pointer;
+    background:linear-gradient(135deg, #1a3a1f 0%, #2d5a35 100%);
+  }
+  .hero-img {
+    width:100%; height:520px; object-fit:cover; display:block;
+    filter:brightness(.65);
+  }
+  .hero-overlay {
+    position:absolute; bottom:0; left:0; right:0;
+    background:linear-gradient(transparent 0%, rgba(10,25,10,.85) 100%);
+    padding:3rem 3rem 2.5rem;
+  }
+  .hero-tag {
+    display:inline-block; background:var(--gold); color:#fff;
+    font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    padding:4px 10px; margin-bottom:1rem; border-radius:2px;
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,3vw,2.8rem); font-weight:900; color:#fff;
+    line-height:1.2; max-width:620px; margin-bottom:.75rem;
+  }
+  .hero-desc { color:rgba(255,255,255,.75); font-size:14px; max-width:500px; margin-bottom:1.2rem; }
+  .hero-meta { display:flex; align-items:center; gap:1.5rem; }
+  .hero-meta span { color:rgba(255,255,255,.65); font-size:12.5px; }
+  .btn-read {
+    display:inline-flex; align-items:center; gap:6px;
+    background:transparent; border:1.5px solid rgba(255,255,255,.7);
+    color:#fff; font-size:12.5px; font-weight:600; padding:7px 16px;
+    text-decoration:none; border-radius:3px; transition:all .2s;
+  }
+  .btn-read:hover { background:#fff; color:var(--green-dark); }
+
+  /* ========== LAYOUT ========== */
+  .main-layout {
+    max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem;
+    display:grid; grid-template-columns:1fr 300px; gap:3rem;
+  }
+  .full-width { max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem; }
+
+  /* ========== SECTION BANNER ========== */
+  .section-banner { background:var(--green-dark); padding:3.5rem 3rem 0; }
+  .section-banner .section-label { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:.5rem; }
+  .section-banner h2 { font-family:'Playfair Display',serif; font-size:3rem; font-weight:700; color:#fff; margin-bottom:.6rem; }
+  .section-banner p { color:rgba(255,255,255,.7); font-size:14px; max-width:500px; padding-bottom:2.5rem; }
+  .section-tabs { background:#2d5a35; padding:.5rem 3rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+  .tab-btn {
+    padding:7px 16px; border:none; border-radius:3px; font-size:13px; font-weight:500;
+    cursor:pointer; transition:all .2s; background:transparent; color:rgba(255,255,255,.75);
+  }
+  .tab-btn.active { background:var(--gold); color:#fff; font-weight:600; }
+  .tab-btn:hover:not(.active) { background:rgba(255,255,255,.1); color:#fff; }
+
+  /* ========== STORY CARDS ========== */
+  .section-label-sm {
+    font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--text-light); margin-bottom:1.2rem; padding-bottom:.5rem;
+    border-bottom:2px solid var(--border);
+  }
+  .cards-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+  .card { background:var(--white); border:1px solid var(--border); overflow:hidden; border-radius:4px; }
+  .card-img { width:100%; height:200px; object-fit:cover; display:block; background:#ccc; position:relative; }
+  .card-img-wrap { position:relative; }
+  .card-cat {
+    position:absolute; bottom:10px; left:10px;
+    background:var(--gold); color:#fff;
+    font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    padding:3px 8px; border-radius:2px;
+  }
+  .card-body { padding:1rem; }
+  .card-body h3 {
+    font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700;
+    color:var(--text-dark); margin-bottom:.5rem; line-height:1.3;
+  }
+  .card-body p { font-size:13px; color:var(--text-mid); line-height:1.6; margin-bottom:.75rem; }
+  .card-footer { display:flex; justify-content:space-between; align-items:center; }
+  .card-meta { font-size:11.5px; color:var(--text-light); }
+  .read-link { font-size:12.5px; font-weight:600; color:var(--green-dark); text-decoration:none; display:flex; align-items:center; gap:4px; }
+  .read-link:hover { color:var(--gold); }
+
+  /* List cards */
+  .list-cards { display:flex; flex-direction:column; gap:1rem; }
+  .list-card { display:flex; gap:1rem; padding:1rem; background:var(--white); border:1px solid var(--border); border-radius:4px; }
+  .list-card-img { width:80px; height:70px; object-fit:cover; border-radius:3px; flex-shrink:0; background:#ccc; }
+  .list-card-body { flex:1; }
+  .list-card-cat { font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .list-card-body h4 { font-size:13.5px; font-weight:600; color:var(--text-dark); line-height:1.4; margin-bottom:3px; }
+  .list-card-body span { font-size:11.5px; color:var(--text-light); }
+
+  /* Featured story */
+  .featured-story {
+    display:grid; grid-template-columns:280px 1fr;
+    gap:1.5rem; padding:1.5rem; background:var(--white);
+    border:1px solid var(--border); border-radius:4px; margin-bottom:1.5rem;
+  }
+  .featured-story img { width:100%; height:220px; object-fit:cover; border-radius:3px; background:#ccc; }
+  .featured-story-body { display:flex; flex-direction:column; justify-content:center; }
+  .story-tags { display:flex; gap:.5rem; margin-bottom:.75rem; flex-wrap:wrap; }
+  .tag-pill {
+    display:inline-block; padding:3px 10px; border-radius:3px;
+    font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  }
+  .tag-feature { background:#1a3a1f; color:#fff; }
+  .tag-profile { background:#c9920a; color:#fff; }
+  .tag-opinion { background:#7a4a1a; color:#fff; }
+  .tag-investigative { background:#1a2a5a; color:#fff; }
+  .tag-read { background:transparent; border:1px solid #aaa; color:var(--text-mid); }
+  .featured-story-body h3 {
+    font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700;
+    color:var(--text-dark); line-height:1.25; margin-bottom:.75rem;
+  }
+  .featured-story-body p { font-size:13.5px; color:var(--text-mid); line-height:1.65; margin-bottom:1rem; }
+  .btn-read-green {
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--green-dark); color:#fff; font-size:12px; font-weight:600;
+    padding:8px 18px; text-decoration:none; border-radius:3px;
+    border:none; cursor:pointer; transition:background .2s; width:fit-content;
+  }
+  .btn-read-green:hover { background:var(--green-mid); }
+
+  /* Stats row */
+  .stats-row {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    background:var(--white); border:1px solid var(--border);
+    margin-bottom:2rem; border-radius:4px; overflow:hidden;
+  }
+  .stat-cell { padding:1.25rem 1.5rem; border-right:1px solid var(--border); }
+  .stat-cell:last-child { border-right:none; }
+  .stat-label { font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--text-light); margin-bottom:.4rem; }
+  .stat-value { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--text-dark); }
+  .stat-change { font-size:12px; margin-top:3px; }
+  .up { color:#2d7a35; }
+  .down { color:#c0392b; }
+
+  /* ========== SIDEBAR ========== */
+  .sidebar {}
+  .sidebar-box {
+    background:var(--white); border:1px solid var(--border);
+    border-radius:4px; margin-bottom:1.5rem; overflow:hidden;
+  }
+  .sidebar-header {
+    background:var(--green-dark); color:#fff;
+    padding:.75rem 1rem; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  }
+  .sidebar-header.gold { background:var(--gold); }
+  .sidebar-body { padding:1rem; }
+  .sidebar-body p { font-size:13px; color:var(--text-mid); line-height:1.65; margin-bottom:.75rem; }
+  .show-detail { display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem; font-size:13px; color:var(--text-mid); }
+  .show-detail strong { color:var(--text-dark); }
+  .btn-listen {
+    width:100%; background:var(--green-dark); color:#fff;
+    border:none; padding:10px; font-size:13px; font-weight:600;
+    border-radius:3px; cursor:pointer; margin-top:.75rem; transition:background .2s;
+  }
+  .btn-listen:hover { background:var(--green-mid); }
+  .popular-list { list-style:none; }
+  .popular-list li {
+    padding:.6rem 0; border-bottom:1px solid var(--border); font-size:13px;
+    color:var(--text-dark); cursor:pointer; transition:color .2s;
+  }
+  .popular-list li:last-child { border-bottom:none; }
+  .popular-list li:hover { color:var(--green-dark); }
+  .subscribe-form { padding:1rem; background:var(--green-dark); }
+  .subscribe-form h4 { color:#fff; font-size:15px; font-weight:700; margin-bottom:.4rem; }
+  .subscribe-form p { color:rgba(255,255,255,.7); font-size:12.5px; margin-bottom:.75rem; }
+  .subscribe-form input {
+    width:100%; padding:9px 12px; border:none; border-radius:3px;
+    font-size:13px; margin-bottom:.5rem;
+  }
+  .btn-subscribe {
+    width:100%; background:var(--gold); color:#fff; border:none;
+    padding:10px; font-size:13px; font-weight:700; border-radius:3px; cursor:pointer;
+    transition:background .2s;
+  }
+  .btn-subscribe:hover { background:var(--gold-light); }
+
+  /* ========== PODCAST PAGE ========== */
+  .podcast-banner {
+    background:var(--green-dark); padding:2.5rem 3rem;
+    display:grid; grid-template-columns:220px 1fr; gap:2rem; align-items:center;
+  }
+  .podcast-cover {
+    width:220px; height:220px; object-fit:cover; border-radius:4px; background:#2d5a35;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .podcast-cover-placeholder { text-align:center; }
+  .podcast-cover-placeholder .kear { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:2px; }
+  .podcast-cover-placeholder .title { color:#fff; font-family:'Playfair Display',serif; font-size:18px; font-weight:700; line-height:1.2; margin:.5rem 0; }
+  .podcast-banner-info .label { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:.5rem; }
+  .podcast-banner-info h1 { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:#fff; margin-bottom:.75rem; }
+  .podcast-banner-info p { color:rgba(255,255,255,.75); font-size:14px; line-height:1.65; margin-bottom:1rem; max-width:560px; }
+  .podcast-meta-row { display:flex; gap:2rem; margin-bottom:1.2rem; }
+  .podcast-meta-row span { color:rgba(255,255,255,.6); font-size:13px; }
+  .btn-listen-big {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--gold); color:#fff; border:none;
+    font-size:14px; font-weight:700; padding:12px 24px;
+    border-radius:3px; cursor:pointer; transition:background .2s;
+  }
+  .btn-listen-big:hover { background:var(--gold-light); }
+  .listen-platforms { background:var(--white); border-bottom:1px solid var(--border); padding:1rem 3rem; display:flex; align-items:center; gap:2rem; }
+  .listen-platforms span { font-size:13px; color:var(--text-light); font-weight:500; }
+  .platform-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 14px; border:1.5px solid var(--border); border-radius:20px;
+    font-size:13px; font-weight:500; color:var(--text-dark);
+    cursor:pointer; transition:all .2s; background:#fff;
+  }
+  .platform-btn:hover { border-color:var(--green-dark); color:var(--green-dark); }
+  .episode-featured {
+    background:var(--white); border:1px solid var(--border); border-radius:4px;
+    padding:1.5rem; margin-bottom:1.5rem; display:grid;
+    grid-template-columns:180px 1fr; gap:1.5rem; align-items:start;
+  }
+  .episode-featured img { width:100%; height:140px; object-fit:cover; border-radius:3px; background:#ccc; }
+  .ep-label { font-size:10.5px; font-weight:700; letter-spacing:1px; color:var(--gold); text-transform:uppercase; margin-bottom:.4rem; }
+  .episode-featured h3 { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; line-height:1.3; margin-bottom:.5rem; }
+  .episode-featured p { font-size:13px; color:var(--text-mid); line-height:1.65; margin-bottom:.75rem; }
+  .ep-date { font-size:12px; color:var(--text-light); margin-bottom:.75rem; }
+  .play-row { display:flex; align-items:center; gap:1rem; }
+  .play-btn {
+    width:40px; height:40px; background:var(--green-dark); color:#fff;
+    border:none; border-radius:50%; cursor:pointer; font-size:14px;
+    display:flex; align-items:center; justify-content:center; transition:background .2s;
+  }
+  .play-btn:hover { background:var(--green-mid); }
+  .ep-duration { font-size:12.5px; color:var(--text-light); }
+  .show-notes-link { font-size:12.5px; color:var(--green-dark); font-weight:600; text-decoration:none; }
+  .episodes-list { display:flex; flex-direction:column; }
+  .episode-row {
+    display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem;
+    background:var(--white); border:1px solid var(--border); border-radius:4px;
+    margin-bottom:.75rem; transition:box-shadow .2s;
+  }
+  .episode-row:hover { box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  .ep-num { font-size:12px; color:var(--text-light); width:40px; flex-shrink:0; }
+  .ep-info { flex:1; }
+  .ep-info h4 { font-size:14px; font-weight:600; color:var(--text-dark); margin-bottom:3px; }
+  .ep-info span { font-size:12px; color:var(--text-light); }
+  .ep-time { font-size:12.5px; color:var(--text-light); }
+
+  /* ========== ABOUT PAGE ========== */
+  .about-hero {
+    background:var(--green-dark); text-align:center; padding:5rem 2rem;
+  }
+  .about-hero .label { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:.75rem; }
+  .about-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:700; color:#fff; line-height:1.2; margin-bottom:1rem; }
+  .about-hero p { color:rgba(255,255,255,.75); font-size:15px; max-width:620px; margin:0 auto; line-height:1.7; }
+  .stats-banner { background:var(--gold); padding:2.5rem 3rem; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
+  .stat-item .stat-label2 { font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:rgba(255,255,255,.8); margin-bottom:.3rem; }
+  .stat-item .stat-val { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:#fff; }
+  .about-section { max-width:1200px; margin:0 auto; padding:3rem 1.5rem; display:grid; grid-template-columns:1fr 300px; gap:3rem; }
+  .about-content h2 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; margin-bottom:1rem; }
+  .about-content p { font-size:14.5px; color:var(--text-mid); line-height:1.8; margin-bottom:1rem; }
+  .about-label { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-light); margin-bottom:.5rem; margin-top:2rem; }
+  .host-card {
+    display:grid; grid-template-columns:200px 1fr; gap:1.5rem;
+    background:var(--white); border:1px solid var(--border); border-radius:4px;
+    padding:1.5rem; margin-top:1rem;
+  }
+  .host-card img { width:200px; height:220px; object-fit:cover; border-radius:3px; background:#ccc; }
+  .host-card h3 { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; margin-bottom:.25rem; }
+  .host-role { font-size:12px; font-weight:600; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:.75rem; }
+  .host-card p { font-size:13.5px; color:var(--text-mid); line-height:1.7; margin-bottom:.5rem; }
+  .social-pills { display:flex; gap:.5rem; margin-top:.75rem; flex-wrap:wrap; }
+  .social-pill {
+    padding:5px 14px; border:1.5px solid var(--border); border-radius:20px;
+    font-size:12px; font-weight:500; cursor:pointer; transition:all .2s;
+  }
+  .social-pill:hover { border-color:var(--green-dark); color:var(--green-dark); }
+  .values-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
+  .value-card { background:var(--white); border:1px solid var(--border); padding:1.2rem; border-radius:4px; }
+  .value-card h4 { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; margin-bottom:.5rem; }
+  .value-card p { font-size:13px; color:var(--text-mid); line-height:1.65; }
+  .contact-form { background:var(--white); border:1px solid var(--border); padding:1.5rem; border-radius:4px; margin-top:1.5rem; }
+  .contact-form h3 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; margin-bottom:1.25rem; }
+  .form-group { margin-bottom:1rem; }
+  .form-group label { display:block; font-size:12.5px; font-weight:600; color:var(--text-dark); margin-bottom:.35rem; }
+  .form-group input, .form-group textarea {
+    width:100%; padding:10px 12px; border:1.5px solid var(--border);
+    border-radius:3px; font-size:13.5px; font-family:inherit; transition:border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--green-dark); }
+  .form-group textarea { height:100px; resize:vertical; }
+  .btn-send {
+    width:100%; background:var(--green-dark); color:#fff; border:none;
+    padding:11px; font-size:14px; font-weight:600; border-radius:3px;
+    cursor:pointer; transition:background .2s; display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn-send:hover { background:var(--green-mid); }
+
+  /* ========== FOOTER ========== */
+  footer { background:var(--text-dark); color:rgba(255,255,255,.7); padding:3rem 2rem 1.5rem; margin-top:3rem; }
+  .footer-inner { max-width:1200px; margin:0 auto; }
+  .footer-top { display:grid; grid-template-columns:280px 1fr 1fr; gap:3rem; margin-bottom:2rem; }
+  .footer-brand .big { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#fff; margin-bottom:.3rem; }
+  .footer-brand .kear { color:var(--gold); font-size:12px; margin-bottom:.75rem; }
+  .footer-brand p { font-size:13px; line-height:1.65; margin-bottom:1rem; }
+  .social-row { display:flex; gap:.75rem; }
+  .social-icon {
+    width:32px; height:32px; background:rgba(255,255,255,.15); border-radius:4px;
+    display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer;
+    transition:background .2s;
+  }
+  .social-icon:hover { background:var(--gold); }
+  .footer-col h5 { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:1rem; }
+  .footer-col a { display:block; font-size:13.5px; color:rgba(255,255,255,.65); text-decoration:none; margin-bottom:.5rem; transition:color .2s; }
+  .footer-col a:hover { color:#fff; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:1rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-bottom span { font-size:12px; }
+
+  /* ========== ADMIN PAGE ========== */
+  .admin-wrapper { display:none; }
+  .admin-login {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--green-dark), #0d2010);
+  }
+  .admin-login-box {
+    background:var(--white); padding:2.5rem; border-radius:8px;
+    width:380px; box-shadow:0 20px 60px rgba(0,0,0,.3);
+  }
+  .admin-login-box .admin-logo { text-align:center; margin-bottom:1.5rem; }
+  .admin-login-box .admin-logo .big { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--green-dark); }
+  .admin-login-box .admin-logo span { display:block; font-size:12px; color:var(--gold); font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+  .admin-login-box h2 { font-size:1.2rem; font-weight:600; margin-bottom:.3rem; color:var(--text-dark); }
+  .admin-login-box p { font-size:13px; color:var(--text-mid); margin-bottom:1.5rem; }
+  .login-error { background:#fde8e8; color:#c0392b; font-size:13px; padding:8px 12px; border-radius:3px; margin-bottom:1rem; display:none; }
+  .admin-panel {
+    display:none; min-height:100vh; background:#f0f0f0;
+  }
+  .admin-nav {
+    background:var(--green-dark); padding:0 2rem;
+    display:flex; align-items:center; justify-content:space-between; height:60px;
+  }
+  .admin-nav .a-brand { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:#fff; }
+  .admin-nav .a-brand span { color:var(--gold); }
+  .admin-nav-links { display:flex; gap:1.5rem; }
+  .admin-nav-links a {
+    color:rgba(255,255,255,.7); font-size:13px; font-weight:500; text-decoration:none; cursor:pointer; transition:color .2s;
+  }
+  .admin-nav-links a:hover, .admin-nav-links a.active { color:#fff; }
+  .admin-logout { background:rgba(255,255,255,.15); color:#fff; border:none; padding:7px 14px; border-radius:3px; font-size:13px; cursor:pointer; transition:background .2s; }
+  .admin-logout:hover { background:rgba(255,255,255,.25); }
+  .admin-body { max-width:1100px; margin:0 auto; padding:2rem 1.5rem; }
+  .admin-tabs { display:flex; gap:.5rem; margin-bottom:2rem; }
+  .admin-tab {
+    padding:8px 20px; border:2px solid var(--border); border-radius:4px;
+    background:var(--white); font-size:13px; font-weight:600; cursor:pointer;
+    transition:all .2s; color:var(--text-mid);
+  }
+  .admin-tab.active { background:var(--green-dark); color:#fff; border-color:var(--green-dark); }
+  .admin-tab:hover:not(.active) { border-color:var(--green-dark); color:var(--green-dark); }
+  .admin-section { display:none; }
+  .admin-section.active { display:block; }
+  .admin-card { background:var(--white); border:1px solid var(--border); border-radius:6px; overflow:hidden; margin-bottom:1.5rem; }
+  .admin-card-header { background:var(--green-dark); color:#fff; padding:1rem 1.5rem; font-size:14px; font-weight:600; display:flex; justify-content:space-between; align-items:center; }
+  .admin-card-header .badge { background:var(--gold); color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:10px; }
+  .admin-card-body { padding:1.5rem; }
+  .admin-form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .admin-form-group { margin-bottom:1rem; }
+  .admin-form-group label { display:block; font-size:12.5px; font-weight:600; color:var(--text-dark); margin-bottom:.35rem; }
+  .admin-form-group input,
+  .admin-form-group textarea,
+  .admin-form-group select {
+    width:100%; padding:9px 12px; border:1.5px solid var(--border);
+    border-radius:4px; font-size:13.5px; font-family:inherit; transition:border-color .2s;
+  }
+  .admin-form-group input:focus,
+  .admin-form-group textarea:focus,
+  .admin-form-group select:focus { outline:none; border-color:var(--green-dark); }
+  .admin-form-group textarea { height:120px; resize:vertical; }
+  .file-upload-area {
+    border:2px dashed var(--border); border-radius:4px; padding:2rem; text-align:center;
+    cursor:pointer; transition:all .2s; background:var(--cream-light);
+  }
+  .file-upload-area:hover { border-color:var(--green-dark); background:#f0f5f1; }
+  .file-upload-area .upload-icon { font-size:2rem; margin-bottom:.5rem; color:var(--text-light); }
+  .file-upload-area p { font-size:13px; color:var(--text-mid); margin-bottom:.3rem; }
+  .file-upload-area span { font-size:12px; color:var(--text-light); }
+  .file-upload-area input { display:none; }
+  .admin-btn-row { display:flex; justify-content:flex-end; gap:.75rem; margin-top:1.5rem; }
+  .btn-cancel {
+    padding:9px 22px; border:1.5px solid var(--border); background:#fff;
+    color:var(--text-mid); font-size:13.5px; font-weight:500; border-radius:4px; cursor:pointer;
+  }
+  .btn-publish {
+    padding:9px 22px; background:var(--green-dark); color:#fff;
+    border:none; font-size:13.5px; font-weight:600; border-radius:4px; cursor:pointer;
+    transition:background .2s;
+  }
+  .btn-publish:hover { background:var(--green-mid); }
+  .btn-save-draft {
+    padding:9px 22px; background:var(--gold); color:#fff;
+    border:none; font-size:13.5px; font-weight:600; border-radius:4px; cursor:pointer;
+  }
+  .content-table { width:100%; border-collapse:collapse; }
+  .content-table th { background:var(--cream); padding:.75rem 1rem; text-align:left; font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--text-light); border-bottom:2px solid var(--border); }
+  .content-table td { padding:.75rem 1rem; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--text-dark); }
+  .content-table tr:last-child td { border-bottom:none; }
+  .content-table tr:hover td { background:var(--cream-light); }
+  .status-badge { display:inline-block; padding:3px 8px; border-radius:10px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+  .status-published { background:#d4edda; color:#155724; }
+  .status-draft { background:#fff3cd; color:#856404; }
+  .action-btns { display:flex; gap:.5rem; }
+  .btn-edit { padding:4px 12px; background:var(--green-dark); color:#fff; border:none; border-radius:3px; font-size:12px; cursor:pointer; }
+  .btn-delete { padding:4px 12px; background:#dc3545; color:#fff; border:none; border-radius:3px; font-size:12px; cursor:pointer; }
+  .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+  .stat-box { background:var(--white); border:1px solid var(--border); border-radius:6px; padding:1.25rem; }
+  .stat-box .s-label { font-size:12px; color:var(--text-light); font-weight:500; margin-bottom:.4rem; }
+  .stat-box .s-val { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--text-dark); }
+  .stat-box .s-sub { font-size:12px; color:var(--gold); margin-top:.25rem; }
+  .success-toast {
+    position:fixed; top:80px; right:2rem; background:var(--green-dark); color:#fff;
+    padding:12px 20px; border-radius:4px; font-size:13.5px; font-weight:500;
+    box-shadow:0 4px 20px rgba(0,0,0,.2); z-index:9999; display:none;
+    animation:slideIn .3s ease;
+  }
+  @keyframes slideIn { from { transform:translateX(100px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+
+  /* ========== RESPONSIVE ========== */
+  @media(max-width:768px) {
+    .main-layout, .about-section { grid-template-columns:1fr; }
+    .sidebar { display:none; }
+    .cards-grid { grid-template-columns:1fr; }
+    .featured-story, .host-card { grid-template-columns:1fr; }
+    .podcast-banner { grid-template-columns:1fr; }
+    .stats-grid { grid-template-columns:1fr 1fr; }
+    .admin-form-row { grid-template-columns:1fr; }
+    .footer-top { grid-template-columns:1fr; }
+    nav .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="success-toast" id="toast">✓ Content published successfully!</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-block" onclick="showPage('home')">
+      <div class="logo-bar"></div>
+      <div class="logo-text">
+        <div class="small">THE LIBERIAN</div>
+        <div class="big">Business Hour</div>
+        <div class="sub">with James T. Worquea III</div>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+      <li><a href="#" onclick="showPage('business',this)">Business</a></li>
+      <li><a href="#" onclick="showPage('economy',this)">Economy</a></li>
+      <li><a href="#" onclick="showPage('finance',this)">Finance</a></li>
+      <li><a href="#" onclick="showPage('stories',this)">Stories</a></li>
+      <li><a href="#" onclick="showPage('podcast',this)">Podcast</a></li>
+      <li><a href="#" onclick="showPage('about',this)">About</a></li>
+      <li><a href="#" class="admin-link" onclick="showPage('admin',this)">⚙ Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=80" class="hero-img" alt="Liberia">
+    <div class="hero-overlay">
+      <div class="hero-tag">Economy Watch</div>
+      <h1>Liberia's Economic Growth Targets for 2026: What Every Business Must Know</h1>
+      <p class="hero-desc">Finance Minister outlines key GDP projections and sweeping trade policy reforms set to reshape the business landscape across Monrovia and Liberia's counties.</p>
+      <div class="hero-meta">
+        <span>By James T. Worquea III</span>
+        <span>April 22, 2026 · 5 min read</span>
+        <a href="#" class="btn-read">Read Full Story →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div>
+      <div class="section-label-sm">Latest Stories</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Finance</div>
+          </div>
+          <div class="card-body">
+            <h3>CBL Announces Digital Currency Pilot Program for 2026</h3>
+            <p>The Central Bank of Liberia will launch a pilot digital currency initiative targeting urban and rural financial inclusion across all counties.</p>
+            <div class="card-footer">
+              <span class="card-meta">Staff Reporter · April 22</span>
+              <a href="#" class="read-link">Read →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1602525962574-3e24f2af1a1b?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Agriculture</div>
+          </div>
+          <div class="card-body">
+            <h3>Record Rice Harvest Predicted as Government Doubles Subsidies</h3>
+            <p>Liberia's Ministry of Agriculture projects the largest domestic rice yield in a decade.</p>
+            <div class="card-footer">
+              <span class="card-meta">K. Kollie · April 21</span>
+              <a href="#" class="read-link">Read →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Trade</div>
+          </div>
+          <div class="card-body">
+            <h3>Free Trade Zone at Freeport to Generate 5,000 Jobs by Year-End</h3>
+            <p>The Economic Zone at the Port of Monrovia expects to onboard anchor tenants by June.</p>
+            <div class="card-footer">
+              <span class="card-meta">Staff Reporter · April 19</span>
+              <a href="#" class="read-link">Read →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Economy</div>
+          </div>
+          <div class="card-body">
+            <h3>Inflation Drops to 7.3% — Lowest Rate in Three Years</h3>
+            <p>Stable fuel prices and improved supply chain management drove the downward trend.</p>
+            <div class="card-footer">
+              <span class="card-meta">P. Myers · April 17</span>
+              <a href="#" class="read-link">Read →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-box">
+        <div class="sidebar-header">About The Show</div>
+        <div class="sidebar-body">
+          <p>A weekly business radio program on <strong>Kear 95.9FM</strong>, hosted by James T. Worquea III.</p>
+          <div class="show-detail">📅 <strong>Every Saturday</strong></div>
+          <div class="show-detail">⏰ <strong>7:00 – 7:45 AM</strong></div>
+          <div class="show-detail">🔁 <strong>Repeat: Sundays 5–5:45 PM</strong></div>
+          <button class="btn-listen" onclick="showPage('podcast')">Listen on 95.9FM</button>
+        </div>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-header gold">Popular This Week</div>
+        <div class="sidebar-body" style="padding:0;">
+          <ul class="popular-list" style="padding:.5rem 1rem;">
+            <li>CBL Digital Currency Pilot Sparks Public Debate Across Liberia</li>
+            <li>Top 10 Liberian Businesses to Watch in 2026</li>
+            <li>How the New Investment Incentive Act Affects Your Business</li>
+            <li>SME Financing Options in Liberia: A Complete Guide for 2026</li>
+          </ul>
+        </div>
+      </div>
+      <div class="subscribe-form">
+        <h4>Stay Informed</h4>
+        <p>Get Liberia's top business stories in your inbox every week.</p>
+        <input type="email" placeholder="Your email address">
+        <button class="btn-subscribe">Subscribe Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== BUSINESS PAGE ======================== -->
+<div class="page" id="page-business">
+  <div class="section-banner">
+    <div class="section-label">Section</div>
+    <h2>Business</h2>
+    <p>News, analysis and updates on Liberia's business landscape — from startups to enterprise.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active">All Business</button>
+    <button class="tab-btn">Trade &amp; Commerce</button>
+    <button class="tab-btn">Market</button>
+    <button class="tab-btn">Investment</button>
+    <button class="tab-btn">Entrepreneurship</button>
+    <button class="tab-btn">Corporate News</button>
+  </div>
+  <div class="main-layout">
+    <div>
+      <div class="section-label-sm">Top Story</div>
+      <div class="featured-story" style="margin-bottom:2rem;">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="">
+        <div class="featured-story-body">
+          <div class="story-tags"><span class="tag-pill tag-feature">Top Story</span></div>
+          <h3>New Investment Incentive Act Opens Doors for Liberian Business Owners</h3>
+          <p>President Boakai's landmark legislation offers major tax breaks and regulatory relief for businesses operating in manufacturing, agribusiness, and the tech sector.</p>
+          <p style="font-size:12.5px;color:var(--text-light);">By James T. Worquea III · April 22, 2026 · 6 min read</p>
+          <a href="#" class="btn-read-green" style="margin-top:.75rem;">Read Full Story →</a>
+        </div>
+      </div>
+      <div class="section-label-sm">Latest in Business</div>
+      <div class="cards-grid" style="margin-bottom:2rem;">
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Trade</div>
+          </div>
+          <div class="card-body">
+            <h3>ECOWAS Trade Agreement Opens New Markets for Liberian Exporters</h3>
+            <p>A new multilateral deal gives Liberian goods preferential access to 15 West African nations.</p>
+            <div class="card-footer"><span class="card-meta">K. Kollie · Apr 21</span><a href="#" class="read-link">Read →</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">SME</div>
+          </div>
+          <div class="card-body">
+            <h3>Monrovia Entrepreneur Fair 2026 Draws Over 400 Small Business Owners</h3>
+            <p>The annual fair returns bigger than ever, connecting SMEs with investors and mentors.</p>
+            <div class="card-footer"><span class="card-meta">Staff Reporter · April 20</span><a href="#" class="read-link">Read →</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Investment</div>
+          </div>
+          <div class="card-body">
+            <h3>Foreign Direct Investment in Liberia Rises 18% in Q1 2026</h3>
+            <p>Mining, agribusiness and infrastructure continue to attract the majority of FDI inflows.</p>
+            <div class="card-footer"><span class="card-meta">J. Sumo · Apr 19</span><a href="#" class="read-link">Read →</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1531975474574-e9d2732e8b74?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">Corporate</div>
+          </div>
+          <div class="card-body">
+            <h3>ArcelorMittal Announces $300M Expansion of Liberia Iron Ore Operations</h3>
+            <p>The mining giant's investment is set to create 2,000 direct jobs in Nimba County.</p>
+            <div class="card-footer"><span class="card-meta">A. Nyanfor · Apr 18</span><a href="#" class="read-link">Read →</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-label-sm">More Business Stories</div>
+      <div class="list-cards">
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body">
+            <div class="list-card-cat">Markets</div>
+            <h4>Liberian Dollar Stabilises as CBL Intervenes in Forex Market</h4>
+            <span>Staff Reporter · Apr 17, 2026</span>
+          </div>
+        </div>
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body">
+            <div class="list-card-cat">Entrepreneurship</div>
+            <h4>Meet the 25-Year-Old Behind Liberia's Fastest-Growing Delivery App</h4>
+            <span>Staff Reporter · Apr 17, 2026</span>
+          </div>
+        </div>
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body">
+            <div class="list-card-cat">Trade</div>
+            <h4>Freeport of Monrovia Reports 22% Increase in Container Traffic</h4>
+            <span>Staff Reporter · Apr 17, 2026</span>
+          </div>
+        </div>
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body">
+            <div class="list-card-cat">SME</div>
+            <h4>Liberia Business Registry Goes Digital — Registration Now Takes 24 Hours</h4>
+            <span>Staff Reporter · Apr 17, 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-box">
+        <div class="sidebar-header">About The Show</div>
+        <div class="sidebar-body">
+          <p>A weekly business radio program on <strong>Kear 95.9FM</strong>, hosted by James T. Worquea III.</p>
+          <div class="show-detail">📅 <strong>Every Saturday</strong></div>
+          <div class="show-detail">⏰ <strong>7:00 – 7:45 AM</strong></div>
+          <div class="show-detail">🔁 <strong>Repeat: Sundays 5–5:45 PM</strong></div>
+          <button class="btn-listen" onclick="showPage('podcast')">Listen on 95.9FM</button>
+        </div>
+      </div>
+      <div class="sidebar-box">
+        <div class="sidebar-header gold">Trending</div>
+        <div class="sidebar-body" style="padding:0;">
+          <ul class="popular-list" style="padding:.5rem 1rem;">
+            <li>How the Investment Act Changes Business Registration</li>
+            <li>Top 10 Liberian Businesses to Watch in 2026</li>
+            <li>SME Financing Options: A Complete 2026 Guide</li>
+            <li>Freeport Trade Zone: What It Means for You</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ECONOMY PAGE ======================== -->
+<div class="page" id="page-economy">
+  <div class="section-banner">
+    <div class="section-label">Section</div>
+    <h2>Economy</h2>
+    <p>Tracking Liberia's economic performance — GDP, inflation, trade, and government policy.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active">All Economy</button>
+    <button class="tab-btn">GDP &amp; Growth</button>
+    <button class="tab-btn">Inflation</button>
+    <button class="tab-btn">Government Policy</button>
+    <button class="tab-btn">Agriculture</button>
+    <button class="tab-btn">Employment</button>
+  </div>
+  <div class="main-layout">
+    <div>
+      <div class="stats-row">
+        <div class="stat-cell">
+          <div class="stat-label">GDP Growth (2026)</div>
+          <div class="stat-value">4.8%</div>
+          <div class="stat-change up">▲ 0.3% vs last year</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">USD / LRD</div>
+          <div class="stat-value">191.4</div>
+          <div class="stat-change down">▼ 0.8 today</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">National Budget</div>
+          <div class="stat-value">$713M</div>
+          <div class="stat-change up">▲ 8% vs FY2025</div>
+        </div>
+      </div>
+      <div class="section-label-sm">Economy Headlines</div>
+      <div class="cards-grid" style="margin-bottom:2rem;">
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">GDP</div>
+          </div>
+          <div class="card-body">
+            <h3>Liberia Projects 4.8% GDP Growth in 2026 — Fastest in Five Years</h3>
+            <p>The World Bank and IMF both revised their Liberia forecasts upward, citing improved mining output, agricultural productivity, and a stabilizing currency as key drivers of growth.</p>
+            <div class="card-footer"><span class="card-meta">K. Kollie · Apr 21</span><a href="#" class="read-link">Read →</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80" class="card-img" alt="">
+            <div class="card-cat">SME</div>
+          </div>
+          <div class="card-body">
+            <h3>Finance Ministry Tables Mid-Year Budget Revision Before Legislature</h3>
+            <p>The annual fair returns bigger than ever, connecting SMEs with investors and mentors.</p>
+            <div class="card-footer"><span class="card-meta">Staff Reporter · April 20</span><a href="#" class="read-link">Read →</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-label-sm">More Economy Stories</div>
+      <div class="list-cards">
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body"><div class="list-card-cat">Inflation</div><h4>Liberia's Trade Deficit Narrows as Rubber and Iron Ore Exports Surge</h4><span>Staff Reporter · Apr 17, 2026</span></div>
+        </div>
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1602525962574-3e24f2af1a1b?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body"><div class="list-card-cat">Agriculture</div><h4>Rice Imports Drop 15% as Domestic Production Scales Up Under Government Programme</h4><span>Staff Reporter · Apr 17, 2026</span></div>
+        </div>
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body"><div class="list-card-cat">Government Policy</div><h4>IMF Completes Fourth Review of Liberia's ECF Programme, Approves $42M Disbursement</h4><span>Staff Reporter · Apr 17, 2026</span></div>
+        </div>
+        <div class="list-card">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=80" class="list-card-img" alt="">
+          <div class="list-card-body"><div class="list-card-cat">Employment</div><h4>Youth Unemployment Remains High in Rural Counties Despite National Job Growth</h4><span>Staff Reporter · Apr 17, 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-box"><div class="sidebar-header">About The Show</div><div class="sidebar-body"><p>A weekly business radio program on <strong>Kear 95.9FM</strong>, hosted by James T. Worquea III.</p><div class="show-detail">📅 <strong>Every Saturday</strong></div><div class="show-detail">⏰ <strong>7:00 – 7:45 AM</strong></div><div class="show-detail">🔁 <strong>Repeat: Sundays 5–5:45 PM</strong></div><button class="btn-listen" onclick="showPage('podcast')">Listen on 95.9FM</button></div></div>
+      <div class="sidebar-box"><div class="sidebar-header gold">Economy Data</div><div class="sidebar-body" style="padding:0;"><ul class="popular-list" style="padding:.5rem 1rem;"><li>Liberia GDP: 2020–2026 Trend Report</li><li>2026 National Budget Breakdown</li><li>Inflation &amp; Consumer Price Index Data</li><li>Liberia's Top Export Commodities 2026</li></ul></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== FINANCE PAGE ======================== -->
+<div class="page" id="page-finance">
+  <div class="section-banner">
+    <div class="section-label">Section</div>
+    <h2>Finance</h2>
+    <p>Banking, monetary policy, investment and financial services news from across Liberia.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active">All Finance</button>
+    <button class="tab-btn">Banking</button>
+    <button class="tab-btn">Microfinance</button>
+    <button class="tab-btn">Insurance</button>
+    <button class="tab-btn">Taxation</button>
+    <button class="tab-btn">Digital Finance</button>
+  </div>
+  <div class="main-layout">
+    <div>
+      <div class="section-label-sm">Finance Headlines</div>
+      <div class="cards-grid" style="margin-bottom:2rem;">
+        <div class="card"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=600&q=80" class="card-img" alt=""><div class="card-cat">Banking</div></div><div class="card-body"><h3>CBL Raises Minimum Capital Requirement for Commercial Banks to $20M</h3><p>The directive aims to strengthen the banking sector and protect depositors from systemic risks.</p><div class="card-footer"><span class="card-meta">Staff Reporter · Apr 22</span><a href="#" class="read-link">Read →</a></div></div></div>
+        <div class="card"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" class="card-img" alt=""><div class="card-cat">Digital Finance</div></div><div class="card-body"><h3>Mobile Money Users in Liberia Hit 2.4 Million — Up 30% in 12 Months</h3><p>Orange Money and Lonestar MTN Money lead growth as rural adoption accelerates.</p><div class="card-footer"><span class="card-meta">K. Kollie · Apr 21</span><a href="#" class="read-link">Read →</a></div></div></div>
+        <div class="card"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" class="card-img" alt=""><div class="card-cat">Microfinance</div></div><div class="card-body"><h3>LIBA Launches $10M Credit Facility for Small Business Owners Nationwide</h3><p>Loans of $500–$5,000 are available with flexible repayment terms and low interest rates.</p><div class="card-footer"><span class="card-meta">J. Sumo · Apr 20</span><a href="#" class="read-link">Read →</a></div></div></div>
+        <div class="card"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80" class="card-img" alt=""><div class="card-cat">Taxation</div></div><div class="card-body"><h3>LRA Exceeds Q1 Revenue Target by 12%, Collects $186M in Taxes</h3><p>The Liberia Revenue Authority credits improved compliance and a broadened taxpayer base.</p><div class="card-footer"><span class="card-meta">A. Nyanfor · Apr 19</span><a href="#" class="read-link">Read →</a></div></div></div>
+      </div>
+      <div class="section-label-sm">More Finance Stories</div>
+      <div class="list-cards">
+        <div class="list-card"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=200&q=80" class="list-card-img" alt=""><div class="list-card-body"><div class="list-card-cat">Monetary Policy</div><h4>CBL Holds Policy Rate at 20% Amid Cautious Optimism on Inflation</h4><span>Staff Reporter · Apr 18</span></div></div>
+        <div class="list-card"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=200&q=80" class="list-card-img" alt=""><div class="list-card-body"><div class="list-card-cat">Insurance</div><h4>National Insurance Corporation Reports 40% Growth in Policy Uptake</h4><span>K. Kollie · Apr 17</span></div></div>
+        <div class="list-card"><img src="https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=200&q=80" class="list-card-img" alt=""><div class="list-card-body"><div class="list-card-cat">Banking</div><h4>International Bank Liberia Opens Three New County Branches</h4><span>Staff Reporter · Apr 16</span></div></div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-box"><div class="sidebar-header">About The Show</div><div class="sidebar-body"><p>A weekly business radio program on <strong>Kear 95.9FM</strong>, hosted by James T. Worquea III.</p><div class="show-detail">📅 <strong>Every Saturday</strong></div><div class="show-detail">⏰ <strong>7:00 – 7:45 AM</strong></div><div class="show-detail">🔁 <strong>Repeat: Sundays 5–5:45 PM</strong></div><button class="btn-listen" onclick="showPage('podcast')">Listen on 95.9FM</button></div></div>
+      <div class="sidebar-box"><div class="sidebar-header gold">Finance Tools</div><div class="sidebar-body" style="padding:0;"><ul class="popular-list" style="padding:.5rem 1rem;"><li>Liberia Business Loan Calculator</li><li>USD/LRD Exchange Rate Tracker</li><li>CBL Interest Rate History</li><li>Liberia Tax Filing Guide 2026</li></ul></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== STORIES PAGE ======================== -->
+<div class="page" id="page-stories">
+  <div class="section-banner">
+    <div class="section-label">Section</div>
+    <h2>Stories</h2>
+    <p>In-depth features, profiles, and long-form journalism about the people and businesses shaping Liberia.</p>
+  </div>
+  <div class="section-tabs">
+    <button class="tab-btn active">All Stories</button>
+    <button class="tab-btn">Feature</button>
+    <button class="tab-btn">Profiles</button>
+    <button class="tab-btn">Opinion</button>
+    <button class="tab-btn">Investigative</button>
+    <button class="tab-btn">Community</button>
+  </div>
+  <div class="main-layout">
+    <div>
+      <div class="section-label-sm">Featured Stories</div>
+      <div class="featured-story">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80" alt="">
+        <div class="featured-story-body">
+          <div class="story-tags"><span class="tag-pill tag-feature">Feature</span><span class="tag-pill tag-read">Long Read</span></div>
+          <h3>From Market Table to Million-Dollar Brand: How One Liberian Woman Built a Business Empire</h3>
+          <p>Martha Gbessay started selling rice by the cup in Waterside Market. Fifteen years later, she runs a food distribution company supplying 200 supermarkets across West Africa. This is her story.</p>
+          <p style="font-size:12.5px;color:var(--text-light);">By James T. Worquea III · April 22, 2026 · 8 min read</p>
+          <a href="#" class="btn-read-green" style="margin-top:.75rem;">Read Full Story</a>
+        </div>
+      </div>
+      <div class="featured-story">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="">
+        <div class="featured-story-body">
+          <div class="story-tags"><span class="tag-pill tag-profile">Profile</span><span class="tag-pill tag-read">Interview</span></div>
+          <h3>The Minister Who Wants to Make Liberia the Trading Hub of West Africa</h3>
+          <p>Finance Minister sits down with LBH to discuss the vision behind the Investment Incentive Act, the government's fiscal roadmap, and what it will take to attract $1 billion in FDI by 2028.</p>
+          <p style="font-size:12.5px;color:var(--text-light);">By K. Kollie · April 20, 2026 · 10 min read</p>
+          <a href="#" class="btn-read-green" style="margin-top:.75rem;">Read Full Story</a>
+        </div>
+      </div>
+      <div class="featured-story">
+        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=600&q=80" alt="">
+        <div class="featured-story-body">
+          <div class="story-tags"><span class="tag-pill tag-opinion">Opinion</span><span class="tag-pill tag-read">Column</span></div>
+          <h3>Why Liberia Must Invest in Its Youth Entrepreneurs Now — Not Tomorrow</h3>
+          <p>With over 60% of the population under 25, Liberia sits on a demographic dividend that could power a generation of economic growth — if we act today.</p>
+          <p style="font-size:12.5px;color:var(--text-light);">By James T. Worquea III · April 18, 2026 · 6 min read</p>
+          <a href="#" class="btn-read-green" style="margin-top:.75rem;">Read Full Story</a>
+        </div>
+      </div>
+      <div class="featured-story">
+        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&q=80" alt="">
+        <div class="featured-story-body">
+          <div class="story-tags"><span class="tag-pill tag-investigative">Investigative</span><span class="tag-pill tag-read">Report</span></div>
+          <h3>The Hidden Cost of Doing Business in Liberia: Corruption, Red Tape, and the SME Crisis</h3>
+          <p>LBH investigates the bureaucratic hurdles that are forcing Liberia's most promising small businesses to close their doors — and what must change.</p>
+          <p style="font-size:12.5px;color:var(--text-light);">By A. Nyanfor · April 15, 2026 · 15 min read</p>
+          <a href="#" class="btn-read-green" style="margin-top:.75rem;">Read Full Story</a>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-box"><div class="sidebar-header">About The Show</div><div class="sidebar-body"><p>A weekly business radio program on <strong>Kear 95.9FM</strong>, hosted by James T. Worquea III.</p><div class="show-detail">📅 <strong>Every Saturday</strong></div><div class="show-detail">⏰ <strong>7:00 – 7:45 AM</strong></div><div class="show-detail">🔁 <strong>Repeat: Sundays 5–5:45 PM</strong></div><button class="btn-listen" onclick="showPage('podcast')">Listen on 95.9FM</button></div></div>
+      <div class="sidebar-box"><div class="sidebar-header gold">Top Stories</div><div class="sidebar-body" style="padding:0;"><ul class="popular-list" style="padding:.5rem 1rem;"><li>From Market Table to Million-Dollar Brand</li><li>The Hidden Cost of Doing Business in Liberia</li><li>Meet Liberia's Youngest Self-Made Millionaire</li><li>How Women Are Leading Liberia's Economic Recovery</li></ul></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PODCAST PAGE ======================== -->
+<div class="page" id="page-podcast">
+  <div class="podcast-banner">
+    <div class="podcast-cover">
+      <div class="podcast-cover-placeholder">
+        <div class="kear">KEAR 95.9FM</div>
+        <div class="title">THE LIBERIAN<br>BUSINESS<br>HOUR</div>
+        <div style="color:var(--gold);font-size:12px;margin-top:.5rem;">LIVE EVERY SATURDAY</div>
+      </div>
+    </div>
+    <div class="podcast-banner-info">
+      <div class="label">Podcast &amp; Radio Archive</div>
+      <h1>The Liberian Business Hour</h1>
+      <p>Every Saturday from 7:00–7:45 AM on Kear 95.9FM. Hosted by James T. Worquea III, the show brings you Liberia's most important business, finance, and economic conversations.</p>
+      <div class="podcast-meta-row">
+        <span>Kear 95.9FM</span>
+        <span>Every Saturday 7–7:45 AM</span>
+        <span>Repeat: Sundays 5–5:45 PM</span>
+        <span>50+ Episodes</span>
+      </div>
+      <button class="btn-listen-big">▶ Listen Live on 95.9FM</button>
+    </div>
+  </div>
+  <div class="listen-platforms">
+    <span>Listen on</span>
+    <button class="platform-btn">🟢 Spotify</button>
+    <button class="platform-btn">🍎 Apple Music</button>
+    <button class="platform-btn">▶ YouTube</button>
+    <button class="platform-btn">📻 Kear 95.9FM</button>
+  </div>
+  <div class="full-width">
+    <div class="section-label-sm" style="margin-bottom:1.2rem;">Latest Episode</div>
+    <div class="episode-featured">
+      <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="">
+      <div>
+        <div class="ep-label">Episode 48 · Latest</div>
+        <h3>2026 National Budget Analysis: Winners, Losers, and What It Means for Liberian Business</h3>
+        <p>James T. Worquea III breaks down every major allocation in Liberia's 2026 national budget — from education and health to infrastructure, agriculture, and the private sector.</p>
+        <div class="ep-date">April 19, 2026 · 45 minutes</div>
+        <div class="play-row">
+          <button class="play-btn">▶</button>
+          <span class="ep-duration">45 min</span>
+          <a href="#" class="show-notes-link">Read Show Note →</a>
+        </div>
+      </div>
+    </div>
+    <div class="section-label-sm" style="margin-bottom:1rem;">All Episodes</div>
+    <div class="episodes-list" id="episodeList">
+      <div class="episode-row"><div class="ep-num">EP 47</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>Women in Liberian Business: Breaking Barriers and Building Empires</h4><span>April 12, 2026</span></div><span class="ep-time">45 min</span></div>
+      <div class="episode-row"><div class="ep-num">EP 46</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>Port of Monrovia Expansion: Economic Impact on Liberia's Trade Sector</h4><span>April 5, 2026</span></div><span class="ep-time">45 min</span></div>
+      <div class="episode-row"><div class="ep-num">EP 45</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>The Digital Economy: How Liberia Can Catch Up with the Rest of Africa</h4><span>March 29, 2026</span></div><span class="ep-time">45 min</span></div>
+      <div class="episode-row"><div class="ep-num">EP 44</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>IMF Review Outcome: What It Means for Liberia's Economy in 2026</h4><span>March 22, 2026</span></div><span class="ep-time">45 min</span></div>
+      <div class="episode-row"><div class="ep-num">EP 43</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>Agriculture in Liberia: The Untapped $2 Billion Opportunity</h4><span>March 15, 2026</span></div><span class="ep-time">45 min</span></div>
+      <div class="episode-row"><div class="ep-num">EP 42</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>Liberia's Youth Entrepreneurs: Challenges and Opportunities in 2026</h4><span>March 8, 2026</span></div><span class="ep-time">45 min</span></div>
+      <div class="episode-row"><div class="ep-num">EP 41</div><button class="play-btn" style="flex-shrink:0;">▶</button><div class="ep-info"><h4>CBL's New Digital Currency: Revolution or Risk for Liberian Business?</h4><span>March 1, 2026</span></div><span class="ep-time">45 min</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ABOUT PAGE ======================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="label">Who We Are</div>
+    <h1>Informing Liberia's Business Community</h1>
+    <p>The Liberian Business Hour is Liberia's most trusted weekly business radio program — bringing in-depth analysis, expert interviews, and the stories that matter most to Liberian entrepreneurs and professionals.</p>
+  </div>
+  <div class="stats-banner">
+    <div class="stat-item"><div class="stat-label2">On Air Since</div><div class="stat-val">Kear 95.9FM</div></div>
+    <div class="stat-item"><div class="stat-label2">Episodes Produced</div><div class="stat-val">50+ Episodes</div></div>
+    <div class="stat-item"><div class="stat-label2">Weekly Audience</div><div class="stat-val">Thousands of Listeners</div></div>
+  </div>
+  <div class="about-section">
+    <div class="about-content">
+      <div class="about-label">About The Show</div>
+      <h2>Liberia's Premier Business Radio Program</h2>
+      <p>The Liberian Business Hour is a weekly radio program that airs every Saturday from 7:00 to 7:45 AM on Kear Radio 95.9FM in Monrovia, Liberia. For those who miss the live broadcast, the show repeats every Sunday from 5:00 to 5:45 PM on the same station.</p>
+      <p>Founded with the mission to inform, educate, and empower Liberia's business community, the show covers everything from macroeconomic policy and banking reform to entrepreneurship, agriculture, technology, and trade. Each episode features expert analysis, guest interviews, and actionable insights for business owners, investors, and professionals.</p>
+      <div class="about-label">Meet The Host</div>
+      <h2>James T. Worquea III</h2>
+      <div class="host-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="James T. Worquea III">
+        <div>
+          <h3>James T. Worquea III</h3>
+          <div class="host-role">Host &amp; Executive Producer — The Liberian Business Hour</div>
+          <p>James T. Worquea III is a Liberian business journalist, radio host, and economic commentator. As the host and executive producer of The Liberian Business Hour on Kear Radio 95.9FM, he has established himself as one of Liberia's most respected voices on business and economic affairs.</p>
+          <p>His weekly program reaches thousands of business owners, entrepreneurs, investors, and professionals across Liberia and the diaspora, making complex economic issues accessible and actionable for everyday people.</p>
+          <div class="social-pills">
+            <span class="social-pill">Facebook</span>
+            <span class="social-pill">Twitter / X</span>
+            <span class="social-pill">LinkedIn</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-label" style="margin-top:2rem;">Our Values</div>
+      <h2>What We Stand For</h2>
+      <div class="values-grid">
+        <div class="value-card"><h4>Accuracy</h4><p>We verify every story and source every claim. Liberia deserves journalism that is factual, fair, and trustworthy.</p></div>
+        <div class="value-card"><h4>Liberia First</h4><p>Every story we tell is rooted in the Liberian context — local voices, local data, and local impact.</p></div>
+        <div class="value-card"><h4>Empowerment</h4><p>We believe informed business people make better decisions. Our mission is to give you the knowledge to succeed.</p></div>
+        <div class="value-card"><h4>Community</h4><p>We amplify the stories of entrepreneurs, farmers, bankers, and workers who are building Liberia's economy every day.</p></div>
+      </div>
+      <div class="about-label" style="margin-top:2rem;">Get In Touch</div>
+      <h2>Contact Us</h2>
+      <div class="contact-form">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Stevina Wesseh"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Subject</label><input type="text" placeholder="e.g. Story Tip, Advertising Inquiry"></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+        <button class="btn-send" onclick="showToast('Message sent! We will be in touch soon.')">Send Message →</button>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-box"><div class="sidebar-header">About The Show</div><div class="sidebar-body"><p>A weekly business radio program on <strong>Kear 95.9FM</strong>, hosted by James T. Worquea III.</p><div class="show-detail">📅 <strong>Every Saturday</strong></div><div class="show-detail">⏰ <strong>7:00 – 7:45 AM</strong></div><div class="show-detail">🔁 <strong>Repeat: Sundays 5–5:45 PM</strong></div><button class="btn-listen" onclick="showPage('podcast')">Listen on 95.9FM</button></div></div>
+      <div class="sidebar-box"><div class="sidebar-header gold">Top Stories</div><div class="sidebar-body" style="padding:0;"><ul class="popular-list" style="padding:.5rem 1rem;"><li>From Market Table to Million-Dollar Brand</li><li>The Hidden Cost of Doing Business in Liberia</li><li>Meet Liberia's Youngest Self-Made Millionaire</li><li>How Women Are Leading Liberia's Economic Recovery</li></ul></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ADMIN PAGE ======================== -->
+<div class="page" id="page-admin">
+  <!-- Login Screen -->
+  <div class="admin-login" id="adminLogin">
+    <div class="admin-login-box">
+      <div class="admin-logo">
+        <div class="big">The Liberian Business Hour</div>
+        <span>Administrator Portal</span>
+      </div>
+      <h2>Sign In</h2>
+      <p>Access is restricted to authorized administrators only.</p>
+      <div class="login-error" id="loginError">Incorrect username or password. Please try again.</div>
+      <div class="form-group"><label>Username</label><input type="text" id="adminUser" placeholder="admin"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn-send" style="margin-top:.5rem;" onclick="doLogin()">Sign In →</button>
+      <p style="font-size:11.5px;color:var(--text-light);text-align:center;margin-top:1rem;">Demo: username <strong>admin</strong> / password <strong>lbh2026</strong></p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-nav">
+      <div class="a-brand">LBH <span>Admin</span></div>
+      <div class="admin-nav-links">
+        <a class="active" onclick="switchAdminTab('dashboard',this)">Dashboard</a>
+        <a onclick="switchAdminTab('news',this)">Add News / Story</a>
+        <a onclick="switchAdminTab('podcast',this)">Add Podcast</a>
+        <a onclick="switchAdminTab('video',this)">Add Video</a>
+        <a onclick="switchAdminTab('manage',this)">Manage Content</a>
+      </div>
+      <button class="admin-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+
+    <div class="admin-body">
+      <!-- Dashboard -->
+      <div class="admin-section active" id="admin-dashboard">
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:1.5rem;">Welcome back, Admin</h2>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Published Articles</div><div class="s-val">48</div><div class="s-sub">↑ 3 this week</div></div>
+          <div class="stat-box"><div class="s-label">Podcast Episodes</div><div class="s-val">50+</div><div class="s-sub">Latest: EP 48</div></div>
+          <div class="stat-box"><div class="s-label">Videos Published</div><div class="s-val">12</div><div class="s-sub">↑ 1 this week</div></div>
+          <div class="stat-box"><div class="s-label">Newsletter Subscribers</div><div class="s-val">2.4K</div><div class="s-sub">↑ 120 this month</div></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">Recent Activity <span class="badge">Live</span></div>
+          <div class="admin-card-body">
+            <table class="content-table">
+              <thead><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="recentActivity">
+                <tr><td>2026 National Budget Analysis</td><td>Podcast</td><td>Apr 19, 2026</td><td><span class="status-badge status-published">Published</span></td></tr>
+                <tr><td>CBL Announces Digital Currency Pilot</td><td>News</td><td>Apr 22, 2026</td><td><span class="status-badge status-published">Published</span></td></tr>
+                <tr><td>Record Rice Harvest Predicted</td><td>News</td><td>Apr 21, 2026</td><td><span class="status-badge status-published">Published</span></td></tr>
+                <tr><td>Liberia Investment Forum Recap</td><td>Video</td><td>Apr 20, 2026</td><td><span class="status-badge status-draft">Draft</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add News/Story -->
+      <div class="admin-section" id="admin-news">
+        <div class="admin-card">
+          <div class="admin-card-header">Publish News Article or Story</div>
+          <div class="admin-card-body">
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Article Title *</label><input type="text" id="newsTitle" placeholder="Enter headline..."></div>
+              <div class="admin-form-group"><label>Category *</label><select id="newsCat"><option>Business</option><option>Economy</option><option>Finance</option><option>Trade</option><option>Agriculture</option><option>Entrepreneurship</option><option>Feature</option><option>Opinion</option><option>Investigative</option></select></div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Author Name</label><input type="text" placeholder="e.g. James T. Worquea III"></div>
+              <div class="admin-form-group"><label>Read Time (minutes)</label><input type="number" placeholder="5" min="1"></div>
+            </div>
+            <div class="admin-form-group"><label>Summary / Excerpt *</label><textarea id="newsSummary" placeholder="Write a short summary that appears on listing pages..."></textarea></div>
+            <div class="admin-form-group"><label>Full Article Body</label><textarea style="height:200px;" placeholder="Write the full article content here..."></textarea></div>
+            <div class="admin-form-group"><label>Cover Image</label>
+              <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                <div class="upload-icon">📷</div>
+                <p>Click to upload cover image</p>
+                <span>JPG, PNG up to 5MB · Recommended: 1200×800px</span>
+                <input type="file" accept="image/*">
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Tags (comma-separated)</label><input type="text" placeholder="e.g. CBL, digital currency, banking"></div>
+              <div class="admin-form-group"><label>Featured?</label><select><option>No</option><option>Yes – Homepage Hero</option><option>Yes – Section Feature</option></select></div>
+            </div>
+            <div class="admin-btn-row">
+              <button class="btn-cancel">Cancel</button>
+              <button class="btn-save-draft" onclick="showToast('Draft saved!')">Save as Draft</button>
+              <button class="btn-publish" onclick="publishContent('news')">Publish Now →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Podcast -->
+      <div class="admin-section" id="admin-podcast">
+        <div class="admin-card">
+          <div class="admin-card-header">Upload Podcast Episode</div>
+          <div class="admin-card-body">
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Episode Title *</label><input type="text" id="podTitle" placeholder="e.g. 2026 Budget Analysis: What Business Must Know"></div>
+              <div class="admin-form-group"><label>Episode Number</label><input type="number" placeholder="e.g. 49" min="1"></div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Air Date</label><input type="date"></div>
+              <div class="admin-form-group"><label>Duration (minutes)</label><input type="number" placeholder="45" min="1"></div>
+            </div>
+            <div class="admin-form-group"><label>Episode Description *</label><textarea id="podDesc" placeholder="Describe what this episode covers..."></textarea></div>
+            <div class="admin-form-group"><label>Show Notes / Transcript</label><textarea style="height:160px;" placeholder="Full show notes, guest names, timestamps, links..."></textarea></div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Audio File (MP3/WAV)</label>
+                <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                  <div class="upload-icon">🎙️</div>
+                  <p>Click to upload audio recording</p>
+                  <span>MP3 or WAV · Max 200MB</span>
+                  <input type="file" accept="audio/*">
+                </div>
+              </div>
+              <div class="admin-form-group"><label>Episode Thumbnail</label>
+                <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                  <div class="upload-icon">🖼️</div>
+                  <p>Click to upload episode image</p>
+                  <span>JPG or PNG · 600×600px recommended</span>
+                  <input type="file" accept="image/*">
+                </div>
+              </div>
+            </div>
+            <div class="admin-form-group"><label>Platforms (select all that apply)</label>
+              <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem;">
+                <label style="display:flex;align-items:center;gap:.4rem;font-weight:400;font-size:13.5px;"><input type="checkbox" checked> Website</label>
+                <label style="display:flex;align-items:center;gap:.4rem;font-weight:400;font-size:13.5px;"><input type="checkbox"> Spotify</label>
+                <label style="display:flex;align-items:center;gap:.4rem;font-weight:400;font-size:13.5px;"><input type="checkbox"> Apple Podcasts</label>
+                <label style="display:flex;align-items:center;gap:.4rem;font-weight:400;font-size:13.5px;"><input type="checkbox"> YouTube</label>
+              </div>
+            </div>
+            <div class="admin-btn-row">
+              <button class="btn-cancel">Cancel</button>
+              <button class="btn-save-draft" onclick="showToast('Draft saved!')">Save as Draft</button>
+              <button class="btn-publish" onclick="publishContent('podcast')">Publish Episode →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Video -->
+      <div class="admin-section" id="admin-video">
+        <div class="admin-card">
+          <div class="admin-card-header">Upload Video</div>
+          <div class="admin-card-body">
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Video Title *</label><input type="text" id="vidTitle" placeholder="e.g. Liberia Investment Forum 2026 Highlights"></div>
+              <div class="admin-form-group"><label>Category</label><select><option>Business</option><option>Economy</option><option>Finance</option><option>Interview</option><option>Event Coverage</option><option>Documentary</option></select></div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group"><label>Video Source</label><select id="vidSource" onchange="toggleVideoSource()"><option value="upload">Upload File</option><option value="youtube">YouTube URL</option><option value="vimeo">Vimeo URL</option></select></div>
+              <div class="admin-form-group"><label>Publish Date</label><input type="date"></div>
+            </div>
+            <div class="admin-form-group" id="vidUploadArea"><label>Video File</label>
+              <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                <div class="upload-icon">🎬</div>
+                <p>Click to upload video file</p>
+                <span>MP4 · Max 2GB · HD recommended</span>
+                <input type="file" accept="video/*">
+              </div>
+            </div>
+            <div class="admin-form-group" id="vidUrlArea" style="display:none;"><label>Video URL</label><input type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+            <div class="admin-form-group"><label>Description *</label><textarea id="vidDesc" placeholder="Describe the video content..."></textarea></div>
+            <div class="admin-form-group"><label>Thumbnail Image</label>
+              <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                <div class="upload-icon">🖼️</div>
+                <p>Upload video thumbnail</p>
+                <span>JPG or PNG · 1280×720px recommended</span>
+                <input type="file" accept="image/*">
+              </div>
+            </div>
+            <div class="admin-btn-row">
+              <button class="btn-cancel">Cancel</button>
+              <button class="btn-save-draft" onclick="showToast('Draft saved!')">Save as Draft</button>
+              <button class="btn-publish" onclick="publishContent('video')">Publish Video →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manage Content -->
+      <div class="admin-section" id="admin-manage">
+        <div class="admin-card">
+          <div class="admin-card-header">All Published Content <span class="badge" id="contentCount">4</span></div>
+          <div class="admin-card-body" style="padding:0;">
+            <table class="content-table">
+              <thead><tr><th>Title</th><th>Type</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="contentTableBody">
+                <tr><td>2026 National Budget Analysis</td><td>Podcast</td><td>Economy</td><td>Apr 19</td><td><span class="status-badge status-published">Published</span></td><td><div class="action-btns"><button class="btn-edit">Edit</button><button class="btn-delete" onclick="deleteRow(this)">Delete</button></div></td></tr>
+                <tr><td>CBL Announces Digital Currency Pilot</td><td>News</td><td>Finance</td><td>Apr 22</td><td><span class="status-badge status-published">Published</span></td><td><div class="action-btns"><button class="btn-edit">Edit</button><button class="btn-delete" onclick="deleteRow(this)">Delete</button></div></td></tr>
+                <tr><td>Record Rice Harvest Predicted</td><td>News</td><td>Agriculture</td><td>Apr 21</td><td><span class="status-badge status-published">Published</span></td><td><div class="action-btns"><button class="btn-edit">Edit</button><button class="btn-delete" onclick="deleteRow(this)">Delete</button></div></td></tr>
+                <tr><td>Liberia Investment Forum Recap</td><td>Video</td><td>Business</td><td>Apr 20</td><td><span class="status-badge status-draft">Draft</span></td><td><div class="action-btns"><button class="btn-edit">Edit</button><button class="btn-delete" onclick="deleteRow(this)">Delete</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="big">The Liberian Business Hour</div>
+        <div class="kear">Kear 95.9FM · Monrovia, Liberia</div>
+        <p>Informing Liberia's business community one story at a time. Every Saturday morning on Kear Radio 95.9FM.</p>
+        <div class="social-row">
+          <div class="social-icon">f</div>
+          <div class="social-icon">𝕏</div>
+          <div class="social-icon">▶</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Sections</h5>
+        <a href="#" onclick="showPage('business')">Business</a>
+        <a href="#" onclick="showPage('economy')">Economy</a>
+        <a href="#">Agriculture</a>
+        <a href="#">Technology</a>
+        <a href="#" onclick="showPage('finance')">Finance</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#" onclick="showPage('about')">About The Show</a>
+        <a href="#" onclick="showPage('podcast')">Podcast Archive</a>
+        <a href="#">Advertise with Us</a>
+        <a href="#" onclick="showPage('about')">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Liberian Business Hour. All rights reserved.</span>
+      <span>Powered by Kear Radio 95.9FM, Monrovia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Page navigation
+  function showPage(page, el) {
+    if(el) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+    }
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if(target) target.classList.add('active');
+    window.scrollTo(0, 0);
+    // Show/hide footer for admin
+    const footer = document.getElementById('mainFooter');
+    if(footer) footer.style.display = (page === 'admin') ? 'none' : 'block';
+  }
+
+  // Tab buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.closest('.section-tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Admin login
+  function doLogin() {
+    const u = document.getElementById('adminUser').value.trim();
+    const p = document.getElementById('adminPass').value.trim();
+    if(u === 'admin' && p === 'lbh2026') {
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      document.getElementById('loginError').style.display = 'none';
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('adminLogin').style.display = 'flex';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('adminUser').value = '';
+    document.getElementById('adminPass').value = '';
+    showPage('home');
+  }
+
+  // Admin tabs
+  function switchAdminTab(tab, el) {
+    document.querySelectorAll('.admin-nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('admin-' + tab).classList.add('active');
+  }
+
+  // Video source toggle
+  function toggleVideoSource() {
+    const src = document.getElementById('vidSource').value;
+    document.getElementById('vidUploadArea').style.display = src === 'upload' ? 'block' : 'none';
+    document.getElementById('vidUrlArea').style.display = src !== 'upload' ? 'block' : 'none';
+  }
+
+  // Publish content
+  function publishContent(type) {
+    const titles = { news: 'newsTitle', podcast: 'podTitle', video: 'vidTitle' };
+    const titleEl = document.getElementById(titles[type]);
+    const title = titleEl ? titleEl.value.trim() : '';
+    if(!title) { alert('Please enter a title before publishing.'); return; }
+    
+    const typeLabel = { news: 'News', podcast: 'Podcast', video: 'Video' }[type];
+    const today = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+    
+    // Add to table
+    const tbody = document.getElementById('contentTableBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${title}</td><td>${typeLabel}</td><td>—</td><td>${today}</td><td><span class="status-badge status-published">Published</span></td><td><div class="action-btns"><button class="btn-edit">Edit</button><button class="btn-delete" onclick="deleteRow(this)">Delete</button></div></td>`;
+    tbody.insertBefore(tr, tbody.firstChild);
+    
+    // Add to recent activity
+    const ra = document.getElementById('recentActivity');
+    const tr2 = document.createElement('tr');
+    tr2.innerHTML = `<td>${title}</td><td>${typeLabel}</td><td>${today}</td><td><span class="status-badge status-published">Published</span></td>`;
+    ra.insertBefore(tr2, ra.firstChild);
+    
+    updateCount();
+    if(titleEl) titleEl.value = '';
+    showToast(`${typeLabel} published successfully!`);
+    switchAdminTab('manage', document.querySelector('.admin-nav-links a:nth-child(5)'));
+  }
+
+  function updateCount() {
+    const c = document.getElementById('contentTableBody').querySelectorAll('tr').length;
+    document.getElementById('contentCount').textContent = c;
+  }
+
+  function deleteRow(btn) {
+    if(confirm('Delete this item?')) {
+      btn.closest('tr').remove();
+      updateCount();
+      showToast('Item deleted.');
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = '✓ ' + msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3000);
+  }
+
+  // Hide footer for admin on load check
+  document.getElementById('mainFooter').style.display = 'block';
+</script>
+</body>
+</html>
